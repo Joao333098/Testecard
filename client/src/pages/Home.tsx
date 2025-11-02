@@ -285,62 +285,47 @@ export default function Home() {
                   <X className="w-5 h-5" />
                 </Button>
 
-                <div className="bg-card border-2 border-primary/30 rounded-2xl p-8 shadow-2xl overflow-hidden relative"
+                <motion.div 
+                  className="bg-card border-2 border-primary/30 rounded-2xl p-8 shadow-2xl overflow-hidden relative"
                   style={{
                     background: "radial-gradient(circle at top left, hsl(var(--card)), hsl(var(--card)) 70%)",
                   }}
+                  initial={{
+                    clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)"
+                  }}
+                  animate={{
+                    clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
+                  }}
+                  transition={{
+                    duration: 3,
+                    delay: 0.5,
+                    ease: "easeInOut"
+                  }}
                 >
                   <motion.div
-                    className="absolute inset-0 pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 0.3, 0] }}
+                    className="absolute top-0 left-0 right-0 h-1 pointer-events-none z-10"
+                    initial={{ scaleX: 0, y: 0 }}
+                    animate={{ 
+                      scaleX: [0, 1, 1],
+                      y: ["0%", "0%", "5000%"]
+                    }}
                     transition={{
-                      duration: 3,
-                      times: [0, 0.5, 1],
+                      scaleX: { duration: 0.5, delay: 0.5 },
+                      y: { duration: 3, delay: 0.5, ease: "easeInOut" }
                     }}
                     style={{
-                      background: "radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.2) 0%, transparent 70%)",
+                      background: "linear-gradient(to right, transparent, rgba(168, 85, 247, 0.8) 50%, transparent)",
+                      boxShadow: "0 0 20px rgba(168, 85, 247, 0.8), 0 5px 40px rgba(168, 85, 247, 0.5)",
+                      filter: "blur(1px)",
                     }}
                   />
 
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20" style={{ zIndex: 1 }}>
-                    <defs>
-                      <filter id="goo">
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
-                      </filter>
-                    </defs>
-                    {[...Array(8)].map((_, i) => (
-                      <motion.circle
-                        key={i}
-                        r="50"
-                        fill="rgba(168, 85, 247, 0.3)"
-                        filter="url(#goo)"
-                        initial={{ cx: -50, cy: 100 + i * 80 }}
-                        animate={{ 
-                          cx: ["-50", "110%"],
-                          cy: [100 + i * 80, 150 + i * 80, 100 + i * 80]
-                        }}
-                        transition={{
-                          duration: 2.5,
-                          delay: 0.5 + i * 0.15,
-                          ease: "easeInOut",
-                        }}
-                      />
-                    ))}
-                  </svg>
-
                   <motion.div
-                    initial={{ 
-                      clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)"
-                    }}
-                    animate={{ 
-                      clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
-                    }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{
-                      duration: 2.5,
-                      delay: 0.8,
-                      ease: [0.16, 1, 0.3, 1],
+                      duration: 0.3,
+                      delay: 1.5
                     }}
                     style={{ position: "relative", zIndex: 2 }}
                   >
@@ -454,7 +439,7 @@ export default function Home() {
                       }}
                     />
                   </motion.div>
-                </div>
+                </motion.div>
               </motion.div>
             </div>
           </motion.div>
