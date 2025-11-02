@@ -4,6 +4,7 @@ import { Leaf, Flame, UtensilsCrossed, Sparkles, ChefHat, Heart, X } from "lucid
 import ContentBlock from "@/components/ContentBlock";
 import BackgroundOverlay from "@/components/BackgroundOverlay";
 import ThemeToggle from "@/components/ThemeToggle";
+import InkPen from "@/components/InkPen";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -94,12 +95,19 @@ const potatoOptions: PotatoOption[] = [
 export default function Home() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [clickedIndex, setClickedIndex] = useState<number | null>(null);
+  const [showInkPen, setShowInkPen] = useState(false);
 
   const selectedOption = potatoOptions.find((option) => option.id === selectedId);
 
   const handleCardClick = (id: string, index: number) => {
     setClickedIndex(index);
-    setSelectedId(id);
+    setShowInkPen(true);
+    setTimeout(() => {
+      setSelectedId(id);
+    }, 300);
+    setTimeout(() => {
+      setShowInkPen(false);
+    }, 2500);
   };
 
   const handleClose = () => {
@@ -110,6 +118,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <ThemeToggle />
+      
+      <InkPen isActive={showInkPen} />
       
       <BackgroundOverlay isVisible={!!selectedId} />
 
@@ -258,45 +268,130 @@ export default function Home() {
                   <X className="w-5 h-5" />
                 </Button>
 
-                <div className="bg-card border border-card-border rounded-2xl p-8 shadow-2xl">
-                  <motion.div 
-                    className="flex items-center gap-4 mb-8"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3, duration: 0.5 }}
+                <div className="bg-card border border-card-border rounded-2xl p-8 shadow-2xl overflow-hidden relative">
+                  <motion.div
+                    initial={{ 
+                      clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)"
+                    }}
+                    animate={{ 
+                      clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
+                    }}
+                    transition={{
+                      duration: 2.5,
+                      delay: 0.3,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                   >
-                    {selectedOption && (
-                      <>
-                        <div className="w-20 h-20 rounded-xl bg-primary/10 flex items-center justify-center shadow-lg">
-                          <selectedOption.icon className="w-10 h-10 text-primary" />
-                        </div>
-                        <div>
-                          <h2 className="text-3xl font-bold text-foreground">
-                            {selectedOption.title}
-                          </h2>
-                          <p className="text-base text-muted-foreground">
-                            {selectedOption.description}
-                          </p>
-                        </div>
-                      </>
-                    )}
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1, duration: 0.5 }}
+                    >
+                      <motion.div 
+                        className="flex items-center gap-4 mb-8"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1.2, duration: 0.6 }}
+                      >
+                        {selectedOption && (
+                          <>
+                            <motion.div 
+                              className="w-20 h-20 rounded-xl bg-primary/10 flex items-center justify-center shadow-lg"
+                              initial={{ scale: 0, rotate: -180 }}
+                              animate={{ scale: 1, rotate: 0 }}
+                              transition={{ 
+                                delay: 1.3,
+                                type: "spring",
+                                stiffness: 200,
+                                damping: 15
+                              }}
+                            >
+                              <selectedOption.icon className="w-10 h-10 text-primary" />
+                            </motion.div>
+                            <div>
+                              <motion.h2 
+                                className="text-3xl font-bold text-foreground"
+                                initial={{ x: -20, opacity: 0 }}
+                                animate={{ x: 0, opacity: 1 }}
+                                transition={{ delay: 1.4, duration: 0.5 }}
+                              >
+                                {selectedOption.title}
+                              </motion.h2>
+                              <motion.p 
+                                className="text-base text-muted-foreground"
+                                initial={{ x: -20, opacity: 0 }}
+                                animate={{ x: 0, opacity: 1 }}
+                                transition={{ delay: 1.5, duration: 0.5 }}
+                              >
+                                {selectedOption.description}
+                              </motion.p>
+                            </div>
+                          </>
+                        )}
+                      </motion.div>
+
+                      <div className="space-y-6">
+                        {selectedOption?.content.map((block, index) => (
+                          <motion.div
+                            key={index}
+                            initial={{ 
+                              clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
+                              opacity: 0
+                            }}
+                            animate={{ 
+                              clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+                              opacity: 1
+                            }}
+                            transition={{
+                              delay: 1.6 + index * 0.2,
+                              duration: 0.8,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                          >
+                            <ContentBlock
+                              title={block.title}
+                              description={block.description}
+                              icon={block.icon}
+                              index={index}
+                              action={{
+                                label: "Ver Receita",
+                                onClick: () => console.log(`Vendo receita: ${block.title}`),
+                              }}
+                            />
+                          </motion.div>
+                        ))}
+                      </div>
+                    </motion.div>
                   </motion.div>
 
-                  <div className="space-y-6">
-                    {selectedOption?.content.map((block, index) => (
-                      <ContentBlock
-                        key={index}
-                        title={block.title}
-                        description={block.description}
-                        icon={block.icon}
-                        index={index}
-                        action={{
-                          label: "Ver Receita",
-                          onClick: () => console.log(`Vendo receita: ${block.title}`),
-                        }}
-                      />
-                    ))}
-                  </div>
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0.6, 0] }}
+                    transition={{
+                      duration: 2,
+                      times: [0, 0.5, 1],
+                      delay: 0.3
+                    }}
+                    style={{
+                      background: "linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.3), transparent)",
+                      backgroundSize: "200% 100%",
+                    }}
+                  >
+                    <motion.div
+                      animate={{
+                        backgroundPosition: ["0% 0%", "200% 0%"],
+                      }}
+                      transition={{
+                        duration: 2,
+                        ease: "easeInOut",
+                      }}
+                      className="w-full h-full"
+                      style={{
+                        background: "inherit",
+                      }}
+                    />
+                  </motion.div>
                 </div>
               </motion.div>
             </div>
