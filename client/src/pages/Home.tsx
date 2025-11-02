@@ -118,9 +118,9 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <ThemeToggle />
-      
+
       <InkPen isActive={showInkPen} />
-      
+
       <BackgroundOverlay isVisible={!!selectedId} />
 
       <AnimatePresence mode="wait">
@@ -136,7 +136,7 @@ export default function Home() {
               <motion.div
                 initial={{ opacity: 0, y: -30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ 
+                transition={{
                   type: "spring",
                   stiffness: 100,
                   damping: 15,
@@ -158,33 +158,43 @@ export default function Home() {
                   return (
                     <motion.div
                       key={option.id}
-                      initial={{ 
-                        opacity: 0, 
-                        y: 100,
-                        rotateX: -15,
-                        scale: 0.8
+                      initial={{
+                        opacity: 0,
+                        y: 150,
+                        rotateX: 25,
+                        scale: 0.7
                       }}
-                      animate={{ 
-                        opacity: 1, 
+                      animate={{
+                        opacity: 1,
                         y: 0,
                         rotateX: 0,
                         scale: 1
                       }}
                       transition={{
                         type: "spring",
-                        stiffness: 200,
-                        damping: 20,
-                        mass: 1.2,
-                        delay: index * 0.15,
+                        stiffness: 120,
+                        damping: 25,
+                        mass: 1.5,
+                        delay: index * 0.2,
                       }}
                       whileHover={{
-                        y: -12,
-                        rotateY: 5,
-                        scale: 1.05,
+                        y: -20,
+                        rotateY: 8,
+                        rotateX: -5,
+                        scale: 1.08,
                         transition: {
                           type: "spring",
-                          stiffness: 400,
-                          damping: 10
+                          stiffness: 300,
+                          damping: 20,
+                          mass: 0.8
+                        }
+                      }}
+                      whileTap={{
+                        scale: 0.95,
+                        transition: {
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 15
                         }
                       }}
                       style={{
@@ -198,10 +208,10 @@ export default function Home() {
                       >
                         <motion.div
                           className="absolute inset-0 pointer-events-none"
-                          initial={{ 
+                          initial={{
                             clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)"
                           }}
-                          animate={{ 
+                          animate={{
                             clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
                           }}
                           transition={{
@@ -252,14 +262,14 @@ export default function Home() {
           >
             <div className="max-w-4xl mx-auto">
               <motion.div
-                initial={{ 
-                  opacity: 0, 
+                initial={{
+                  opacity: 0,
                   y: 200,
                   scale: 0.8,
                   rotateX: 45
                 }}
-                animate={{ 
-                  opacity: 1, 
+                animate={{
+                  opacity: 1,
                   y: 0,
                   scale: 1,
                   rotateX: 0
@@ -285,7 +295,7 @@ export default function Home() {
                   <X className="w-5 h-5" />
                 </Button>
 
-                <motion.div 
+                <motion.div
                   className="bg-card border-2 border-primary/30 rounded-2xl p-8 shadow-2xl overflow-hidden relative"
                   style={{
                     background: "radial-gradient(circle at top left, hsl(var(--card)), hsl(var(--card)) 70%)",
@@ -305,7 +315,7 @@ export default function Home() {
                   <motion.div
                     className="absolute top-0 left-0 right-0 h-1 pointer-events-none z-10"
                     initial={{ scaleX: 0, y: 0 }}
-                    animate={{ 
+                    animate={{
                       scaleX: [0, 1, 1],
                       y: ["0%", "0%", "5000%"]
                     }}
@@ -334,7 +344,7 @@ export default function Home() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 1, duration: 0.5 }}
                     >
-                      <motion.div 
+                      <motion.div
                         className="flex items-center gap-4 mb-8"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -342,11 +352,11 @@ export default function Home() {
                       >
                         {selectedOption && (
                           <>
-                            <motion.div 
+                            <motion.div
                               className="w-20 h-20 rounded-xl bg-primary/10 flex items-center justify-center shadow-lg"
                               initial={{ scale: 0, rotate: -180 }}
                               animate={{ scale: 1, rotate: 0 }}
-                              transition={{ 
+                              transition={{
                                 delay: 1.3,
                                 type: "spring",
                                 stiffness: 200,
@@ -356,7 +366,7 @@ export default function Home() {
                               <selectedOption.icon className="w-10 h-10 text-primary" />
                             </motion.div>
                             <div>
-                              <motion.h2 
+                              <motion.h2
                                 className="text-3xl font-bold text-foreground"
                                 initial={{ x: -20, opacity: 0 }}
                                 animate={{ x: 0, opacity: 1 }}
@@ -364,7 +374,7 @@ export default function Home() {
                               >
                                 {selectedOption.title}
                               </motion.h2>
-                              <motion.p 
+                              <motion.p
                                 className="text-base text-muted-foreground"
                                 initial={{ x: -20, opacity: 0 }}
                                 animate={{ x: 0, opacity: 1 }}
@@ -381,11 +391,11 @@ export default function Home() {
                         {selectedOption?.content.map((block, index) => (
                           <motion.div
                             key={index}
-                            initial={{ 
+                            initial={{
                               clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
                               opacity: 0
                             }}
-                            animate={{ 
+                            animate={{
                               clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
                               opacity: 1
                             }}

@@ -81,8 +81,8 @@ export default function InkPen({ isActive }: InkPenProps) {
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={{
-          duration: 3,
-          ease: "easeInOut",
+          duration: 2.5,
+          ease: [0.22, 1, 0.36, 1],
         }}
         style={{
           background: "linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.4) 10%, rgba(168, 85, 247, 0.6) 50%, rgba(168, 85, 247, 0.4) 90%, transparent)",
