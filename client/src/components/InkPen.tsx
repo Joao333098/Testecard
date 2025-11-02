@@ -9,13 +9,16 @@ export default function InkPen({ isActive }: InkPenProps) {
   if (!isActive) return null;
 
   const zigzagPath = [
-    { x: -100, y: 100 },
-    { x: 150, y: 200 },
-    { x: 300, y: 150 },
-    { x: 500, y: 250 },
-    { x: 700, y: 200 },
-    { x: 900, y: 300 },
-    { x: 1200, y: 250 },
+    { x: -100, y: 50 },
+    { x: 100, y: 150 },
+    { x: 250, y: 100 },
+    { x: 400, y: 200 },
+    { x: 550, y: 150 },
+    { x: 700, y: 250 },
+    { x: 850, y: 200 },
+    { x: 1000, y: 300 },
+    { x: 1150, y: 250 },
+    { x: 1300, y: 350 },
   ];
 
   return (
