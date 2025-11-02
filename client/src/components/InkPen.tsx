@@ -8,70 +8,99 @@ interface InkPenProps {
 export default function InkPen({ isActive }: InkPenProps) {
   if (!isActive) return null;
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -100, y: -50 }}
-      animate={{
-        opacity: [0, 1, 1, 0],
-        x: [-100, 0, 400, 800],
-        y: [-50, 0, 20, 40],
-        rotate: [0, -15, -10, -5],
-      }}
-      transition={{
-        duration: 2.5,
-        times: [0, 0.2, 0.7, 1],
-        ease: "easeInOut",
-      }}
-      className="fixed top-1/4 left-0 z-[60] pointer-events-none"
-      style={{
-        filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.3))",
-      }}
-    >
-      <div className="relative" style={{ transformStyle: "preserve-3d" }}>
-        <motion.div
-          animate={{
-            rotateY: [0, 360],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="w-24 h-24 relative"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/70 rounded-lg"
-            style={{
-              transform: "translateZ(20px)",
-              boxShadow: "0 0 30px rgba(168, 85, 247, 0.6)",
-            }}
-          >
-            <Pen className="w-16 h-16 text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-          </div>
-          
-          <div
-            className="absolute inset-0 bg-primary/50 rounded-lg blur-sm"
-            style={{
-              transform: "translateZ(-5px)",
-            }}
-          />
-        </motion.div>
+  const zigzagPath = [
+    { x: -100, y: 100 },
+    { x: 150, y: 200 },
+    { x: 300, y: 150 },
+    { x: 500, y: 250 },
+    { x: 700, y: 200 },
+    { x: 900, y: 300 },
+    { x: 1200, y: 250 },
+  ];
 
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
+  return (
+    <>
+      <motion.svg
+        className="fixed inset-0 w-full h-full z-[55] pointer-events-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+      >
+        <motion.path
+          d={`M ${zigzagPath.map((point, i) => `${i === 0 ? '' : 'L '}${point.x} ${point.y}`).join(' ')}`}
+          stroke="url(#inkGradient)"
+          strokeWidth="8"
+          fill="none"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 1 }}
           transition={{
-            duration: 2.5,
-            ease: "easeOut",
+            pathLength: { duration: 2.5, ease: "easeInOut" },
+            opacity: { duration: 0.3 }
           }}
-          className="absolute top-1/2 left-full h-2 w-[500px] origin-left"
           style={{
-            background: "linear-gradient(to right, rgba(168, 85, 247, 0.8), rgba(168, 85, 247, 0.4), transparent)",
-            filter: "blur(3px)",
+            filter: "drop-shadow(0 0 8px rgba(168, 85, 247, 0.6)) drop-shadow(0 0 15px rgba(168, 85, 247, 0.4))",
           }}
         />
-      </div>
-    </motion.div>
+        <defs>
+          <linearGradient id="inkGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(168, 85, 247, 0)" />
+            <stop offset="20%" stopColor="rgba(168, 85, 247, 0.8)" />
+            <stop offset="50%" stopColor="rgba(168, 85, 247, 1)" />
+            <stop offset="80%" stopColor="rgba(168, 85, 247, 0.8)" />
+            <stop offset="100%" stopColor="rgba(168, 85, 247, 0)" />
+          </linearGradient>
+        </defs>
+      </motion.svg>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{
+          opacity: [0, 1, 1, 1, 0],
+          x: zigzagPath.map(p => p.x),
+          y: zigzagPath.map(p => p.y - 30),
+        }}
+        transition={{
+          duration: 2.5,
+          ease: "easeInOut",
+        }}
+        className="fixed z-[60] pointer-events-none"
+        style={{
+          filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.3))",
+        }}
+      >
+        <div className="relative" style={{ transformStyle: "preserve-3d" }}>
+          <motion.div
+            animate={{
+              rotateY: [0, 360],
+              rotateZ: [-15, -10, -15],
+            }}
+            transition={{
+              rotateY: { duration: 2, repeat: Infinity, ease: "linear" },
+              rotateZ: { duration: 0.5, repeat: Infinity, ease: "easeInOut" }
+            }}
+            className="w-20 h-20 relative"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            <div
+              className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/70 rounded-xl"
+              style={{
+                transform: "translateZ(15px)",
+                boxShadow: "0 0 30px rgba(168, 85, 247, 0.8)",
+              }}
+            >
+              <Pen className="w-12 h-12 text-primary-foreground absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-30deg]" />
+            </div>
+            
+            <div
+              className="absolute inset-0 bg-primary/50 rounded-xl blur-md"
+              style={{
+                transform: "translateZ(-5px)",
+              }}
+            />
+          </motion.div>
+        </div>
+      </motion.div>
+    </>
   );
 }

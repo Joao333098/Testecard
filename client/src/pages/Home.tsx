@@ -194,8 +194,25 @@ export default function Home() {
                       <Card
                         data-testid={`card-batata-${option.title.toLowerCase().replace(/\s+/g, '-')}`}
                         onClick={() => handleCardClick(option.id, index)}
-                        className="w-72 h-96 p-8 cursor-pointer transition-all duration-300 hover-elevate active-elevate-2 flex flex-col items-center justify-center text-center shadow-xl"
+                        className="w-72 h-96 p-8 cursor-pointer transition-all duration-300 hover-elevate active-elevate-2 flex flex-col items-center justify-center text-center shadow-xl relative overflow-hidden"
                       >
+                        <motion.div
+                          className="absolute inset-0 pointer-events-none"
+                          initial={{ 
+                            clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)"
+                          }}
+                          animate={{ 
+                            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)"
+                          }}
+                          transition={{
+                            duration: 1.2,
+                            delay: index * 0.15 + 0.3,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" />
+                        </motion.div>
+
                         <motion.div
                           animate={{
                             y: [0, -8, 0],
@@ -206,17 +223,17 @@ export default function Home() {
                             ease: "easeInOut",
                             delay: index * 0.3
                           }}
-                          className="mb-8"
+                          className="mb-8 relative z-10"
                         >
                           <div className="w-24 h-24 rounded-2xl bg-primary/10 flex items-center justify-center shadow-lg">
                             <Icon className="w-12 h-12 text-primary" />
                           </div>
                         </motion.div>
 
-                        <h3 className="text-2xl font-semibold text-foreground mb-3">
+                        <h3 className="text-2xl font-semibold text-foreground mb-3 relative z-10">
                           {option.title}
                         </h3>
-                        <p className="text-base text-muted-foreground opacity-80">
+                        <p className="text-base text-muted-foreground opacity-80 relative z-10">
                           {option.description}
                         </p>
                       </Card>
@@ -268,7 +285,51 @@ export default function Home() {
                   <X className="w-5 h-5" />
                 </Button>
 
-                <div className="bg-card border border-card-border rounded-2xl p-8 shadow-2xl overflow-hidden relative">
+                <div className="bg-card border-2 border-primary/30 rounded-2xl p-8 shadow-2xl overflow-hidden relative"
+                  style={{
+                    background: "radial-gradient(circle at top left, hsl(var(--card)), hsl(var(--card)) 70%)",
+                  }}
+                >
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0.3, 0] }}
+                    transition={{
+                      duration: 3,
+                      times: [0, 0.5, 1],
+                    }}
+                    style={{
+                      background: "radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.2) 0%, transparent 70%)",
+                    }}
+                  />
+
+                  <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20" style={{ zIndex: 1 }}>
+                    <defs>
+                      <filter id="goo">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+                      </filter>
+                    </defs>
+                    {[...Array(8)].map((_, i) => (
+                      <motion.circle
+                        key={i}
+                        r="50"
+                        fill="rgba(168, 85, 247, 0.3)"
+                        filter="url(#goo)"
+                        initial={{ cx: -50, cy: 100 + i * 80 }}
+                        animate={{ 
+                          cx: ["-50", "110%"],
+                          cy: [100 + i * 80, 150 + i * 80, 100 + i * 80]
+                        }}
+                        transition={{
+                          duration: 2.5,
+                          delay: 0.5 + i * 0.15,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </svg>
+
                   <motion.div
                     initial={{ 
                       clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)"
@@ -278,9 +339,10 @@ export default function Home() {
                     }}
                     transition={{
                       duration: 2.5,
-                      delay: 0.3,
+                      delay: 0.8,
                       ease: [0.16, 1, 0.3, 1],
                     }}
+                    style={{ position: "relative", zIndex: 2 }}
                   >
                     <motion.div
                       initial={{ opacity: 0 }}
