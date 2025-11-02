@@ -77,43 +77,64 @@ export default function InkPen({ isActive }: InkPenProps) {
               }}
             />
 
-            {/* Efeito de tinta */}
+            {/* Efeito de tinta aprimorado */}
             <motion.div
               className="absolute top-full left-1/2 -translate-x-1/2 origin-top"
               animate={{
-                height: ["0px", "100px", "220px", "350px", "420px"],
-                opacity: [0, 0.9, 0.8, 0.5, 0],
-                scaleX: [0.3, 0.5, 0.8, 1, 1.2],
+                height: ["0px", "80px", "200px", "380px", "500px"],
+                opacity: [0, 1, 0.95, 0.7, 0.3],
+                scaleX: [0.8, 1, 1.2, 1.4, 1.6],
               }}
               transition={{
-                duration: 3,
-                ease: [0.22, 1, 0.36, 1],
-                times: [0, 0.2, 0.4, 0.7, 1]
+                duration: 2.8,
+                ease: [0.34, 1.56, 0.64, 1],
+                times: [0, 0.15, 0.4, 0.7, 1]
               }}
               style={{
-                width: "10px",
-                background: "linear-gradient(to bottom, rgba(168, 85, 247, 1), rgba(168, 85, 247, 0.6), transparent)",
-                filter: "blur(3px)",
-                boxShadow: "0 0 40px rgba(168, 85, 247, 0.8)",
+                width: "8px",
+                background: "linear-gradient(to bottom, rgba(168, 85, 247, 1), rgba(168, 85, 247, 0.85), rgba(168, 85, 247, 0.4), transparent)",
+                filter: "blur(2px)",
+                boxShadow: "0 0 50px rgba(168, 85, 247, 0.9), 0 0 100px rgba(168, 85, 247, 0.5)",
               }}
             >
-              {/* Gota */}
+              {/* Gotas de tinta realistas */}
               <motion.div
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full"
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full"
                 animate={{
-                  y: [0, 40, 90],
-                  scale: [0.5, 1.4, 0],
-                  opacity: [0.9, 0.5, 0],
+                  y: [0, 30, 70, 120],
+                  scale: [0.6, 1.2, 1.8, 0.2],
+                  opacity: [0.95, 0.8, 0.5, 0],
                 }}
                 transition={{
-                  duration: 1.6,
+                  duration: 1.4,
                   repeat: Infinity,
-                  ease: "easeOut",
-                  times: [0, 0.5, 1],
+                  ease: [0.34, 1.56, 0.64, 1],
+                  times: [0, 0.3, 0.7, 1],
+                  repeatDelay: 0.3
                 }}
                 style={{
-                  background: "radial-gradient(circle, rgba(168,85,247,0.8), transparent)",
-                  filter: "blur(6px)",
+                  background: "radial-gradient(circle, rgba(168,85,247,0.95), rgba(168,85,247,0.4) 60%, transparent)",
+                  filter: "blur(4px)",
+                }}
+              />
+              
+              <motion.div
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full"
+                animate={{
+                  y: [0, 25, 55, 95],
+                  scale: [0.4, 0.9, 1.3, 0.1],
+                  opacity: [0.9, 0.7, 0.4, 0],
+                }}
+                transition={{
+                  duration: 1.2,
+                  repeat: Infinity,
+                  ease: "easeOut",
+                  times: [0, 0.35, 0.75, 1],
+                  repeatDelay: 0.5
+                }}
+                style={{
+                  background: "radial-gradient(circle, rgba(168,85,247,0.85), transparent 70%)",
+                  filter: "blur(5px)",
                 }}
               />
             </motion.div>
@@ -121,19 +142,19 @@ export default function InkPen({ isActive }: InkPenProps) {
         </div>
       </motion.div>
 
-      {/* Rastro vertical aprimorado */}
+      {/* Rastro vertical com física realista */}
       <motion.div
         className="fixed left-1/2 top-0 -translate-x-1/2 z-[55] pointer-events-none origin-top"
         initial={{ scaleY: 0, opacity: 0 }}
         animate={{ 
           scaleY: 1, 
-          opacity: [0, 0.9, 0.7, 0.4],
-          width: ["3px", "6px", "10px"]
+          opacity: [0, 1, 0.9, 0.6, 0.3],
+          width: ["4px", "8px", "12px", "16px"]
         }}
         transition={{
-          scaleY: { duration: 2.8, ease: [0.22, 1, 0.36, 1] },
-          opacity: { duration: 2.8, times: [0, 0.3, 0.7, 1] },
-          width: { duration: 2.2, ease: "easeOut" },
+          scaleY: { duration: 2.6, ease: [0.34, 1.56, 0.64, 1] },
+          opacity: { duration: 2.6, times: [0, 0.2, 0.5, 0.8, 1] },
+          width: { duration: 2.6, ease: [0.34, 1.56, 0.64, 1] },
         }}
         style={{
           height: "100vh",
@@ -141,47 +162,49 @@ export default function InkPen({ isActive }: InkPenProps) {
             linear-gradient(
               to bottom,
               transparent,
-              rgba(168,85,247,0.2) 10%,
-              rgba(168,85,247,0.6) 35%,
-              rgba(168,85,247,0.8) 60%,
-              rgba(168,85,247,0.5) 80%,
+              rgba(168,85,247,0.3) 8%,
+              rgba(168,85,247,0.8) 30%,
+              rgba(168,85,247,0.95) 55%,
+              rgba(168,85,247,0.7) 75%,
+              rgba(168,85,247,0.4) 90%,
               transparent
             )
           `,
-          filter: "blur(6px)",
-          boxShadow: "0 0 80px rgba(168,85,247,0.6)",
+          filter: "blur(4px)",
+          boxShadow: "0 0 100px rgba(168,85,247,0.8), 0 0 200px rgba(168,85,247,0.4)",
         }}
       />
 
-      {/* Partículas de brilho */}
-      {[...Array(6)].map((_, i) => (
+      {/* Partículas de brilho melhoradas */}
+      {[...Array(8)].map((_, i) => (
         <motion.div
           key={i}
           className="fixed z-[54] pointer-events-none rounded-full"
           initial={{
             left: "50%",
-            top: `${15 + i * 12}%`,
+            top: `${10 + i * 10}%`,
             opacity: 0,
             scale: 0
           }}
           animate={{
-            left: `${50 + (i % 2 === 0 ? 1 : -1) * (Math.random() * 10 + 3)}%`,
-            top: `${15 + i * 12 + Math.random() * 10}%`,
-            opacity: [0, 0.9, 0],
-            scale: [0, 1.4, 0]
+            left: `${50 + (i % 2 === 0 ? 1 : -1) * (Math.random() * 8 + 2)}%`,
+            top: `${10 + i * 10 + Math.random() * 8}%`,
+            opacity: [0, 1, 0.8, 0],
+            scale: [0, 1.6, 1.2, 0]
           }}
           transition={{
-            duration: 1.8 + Math.random(),
-            delay: 0.2 + i * 0.2,
-            ease: "easeOut",
-            repeat: Infinity
+            duration: 1.5 + Math.random() * 0.8,
+            delay: 0.15 + i * 0.15,
+            ease: [0.34, 1.56, 0.64, 1],
+            repeat: Infinity,
+            repeatDelay: 0.3
           }}
           style={{
-            width: `${6 + Math.random() * 10}px`,
-            height: `${6 + Math.random() * 10}px`,
-            background: "radial-gradient(circle, rgba(255,255,255,0.9), rgba(168,85,247,0.3))",
-            filter: "blur(3px)",
-            boxShadow: "0 0 20px rgba(168,85,247,0.8)"
+            width: `${8 + Math.random() * 12}px`,
+            height: `${8 + Math.random() * 12}px`,
+            background: "radial-gradient(circle, rgba(255,255,255,0.95), rgba(168,85,247,0.5) 50%, transparent)",
+            filter: "blur(2px)",
+            boxShadow: "0 0 25px rgba(168,85,247,0.9), 0 0 50px rgba(255,255,255,0.5)"
           }}
         />
       ))}
