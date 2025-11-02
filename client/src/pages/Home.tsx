@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { Brain, Lightbulb, Zap, Sparkles, Target, Rocket, X } from "lucide-react";
+import { Leaf, Flame, UtensilsCrossed, Sparkles, ChefHat, Heart, X } from "lucide-react";
 import ContentBlock from "@/components/ContentBlock";
 import BackgroundOverlay from "@/components/BackgroundOverlay";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-interface AIOption {
+interface PotatoOption {
   id: string;
   title: string;
   description: string;
-  icon: typeof Brain;
+  icon: typeof Leaf;
   content: {
     title: string;
     description: string;
@@ -19,73 +19,73 @@ interface AIOption {
   }[];
 }
 
-const aiOptions: AIOption[] = [
+const potatoOptions: PotatoOption[] = [
   {
-    id: "creative",
-    title: "AI Criativa",
-    description: "Gere ideias inovadoras e conteúdo criativo",
-    icon: Brain,
+    id: "frita",
+    title: "Batata Frita",
+    description: "Crocante por fora, macia por dentro",
+    icon: Flame,
     content: [
       {
-        title: "Geração de Conteúdo",
-        description: "Crie textos, histórias e artigos com qualidade profissional usando inteligência artificial avançada.",
+        title: "Fritura Perfeita",
+        description: "Descubra o segredo para fazer batatas fritas douradas e crocantes que derretem na boca.",
+        icon: Flame,
+      },
+      {
+        title: "Temperos Especiais",
+        description: "Explore combinações únicas de temperos e ervas para elevar suas batatas fritas a outro nível.",
         icon: Sparkles,
       },
       {
-        title: "Brainstorming Inteligente",
-        description: "Explore novas perspectivas e ideias criativas para seus projetos com sugestões contextualizadas.",
-        icon: Lightbulb,
-      },
-      {
-        title: "Análise Criativa",
-        description: "Receba feedback detalhado e sugestões de melhoria para elevar a qualidade do seu trabalho criativo.",
-        icon: Target,
+        title: "Molhos Incríveis",
+        description: "Aprenda a preparar molhos artesanais que combinam perfeitamente com batatas fritas crocantes.",
+        icon: ChefHat,
       },
     ],
   },
   {
-    id: "analytical",
-    title: "AI Analítica",
-    description: "Análise profunda de dados e insights",
-    icon: Lightbulb,
+    id: "assada",
+    title: "Batata Assada",
+    description: "Sabor natural e saudável",
+    icon: UtensilsCrossed,
     content: [
       {
-        title: "Processamento de Dados",
-        description: "Transforme grandes volumes de dados em insights acionáveis com análises precisas e rápidas.",
-        icon: Zap,
+        title: "Assado ao Forno",
+        description: "Técnicas profissionais para assar batatas com casca crocante e interior cremoso e suculento.",
+        icon: Flame,
       },
       {
-        title: "Visualização Inteligente",
-        description: "Crie gráficos e visualizações que revelam padrões ocultos nos seus dados de forma clara.",
-        icon: Target,
+        title: "Recheios Gourmet",
+        description: "Crie batatas recheadas com ingredientes nobres como queijos, cogumelos e ervas frescas.",
+        icon: Heart,
       },
       {
-        title: "Previsões Avançadas",
-        description: "Utilize modelos preditivos para antecipar tendências e tomar decisões estratégicas informadas.",
-        icon: Rocket,
+        title: "Acompanhamentos",
+        description: "Descubra quais pratos harmonizam melhor com batatas assadas para refeições memoráveis.",
+        icon: UtensilsCrossed,
       },
     ],
   },
   {
-    id: "productive",
-    title: "AI Produtiva",
-    description: "Automatize tarefas e aumente eficiência",
-    icon: Zap,
+    id: "pure",
+    title: "Purê de Batata",
+    description: "Cremoso e reconfortante",
+    icon: Heart,
     content: [
       {
-        title: "Automação Inteligente",
-        description: "Automatize processos repetitivos e economize tempo valioso para focar no que realmente importa.",
-        icon: Rocket,
-      },
-      {
-        title: "Assistente Pessoal",
-        description: "Organize sua agenda, priorize tarefas e receba lembretes personalizados para máxima produtividade.",
-        icon: Brain,
-      },
-      {
-        title: "Otimização de Workflow",
-        description: "Identifique gargalos e melhore seus processos de trabalho com recomendações inteligentes.",
+        title: "Textura Perfeita",
+        description: "Aprenda a fazer purê de batata extremamente cremoso e aveludado sem grumos.",
         icon: Sparkles,
+      },
+      {
+        title: "Variações Gourmet",
+        description: "Explore versões sofisticadas com alho assado, trufas, queijos especiais e ervas aromáticas.",
+        icon: ChefHat,
+      },
+      {
+        title: "Apresentação",
+        description: "Técnicas de emplatamento profissional para servir purê de batata de forma elegante.",
+        icon: Heart,
       },
     ],
   },
@@ -95,7 +95,7 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [clickedIndex, setClickedIndex] = useState<number | null>(null);
 
-  const selectedOption = aiOptions.find((option) => option.id === selectedId);
+  const selectedOption = potatoOptions.find((option) => option.id === selectedId);
 
   const handleCardClick = (id: string, index: number) => {
     setClickedIndex(index);
@@ -135,15 +135,15 @@ export default function Home() {
                 className="text-center mb-16"
               >
                 <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-                  Escolha sua Inteligência Artificial
+                  Escolha seu Tipo de Batata
                 </h1>
                 <p className="text-lg text-muted-foreground">
-                  Selecione a opção que melhor atende suas necessidades
+                  Descubra receitas e segredos para cada preparo
                 </p>
               </motion.div>
 
               <div className="flex flex-col md:flex-row gap-8 justify-center items-center perspective-1000">
-                {aiOptions.map((option, index) => {
+                {potatoOptions.map((option, index) => {
                   const Icon = option.icon;
                   return (
                     <motion.div
@@ -182,7 +182,7 @@ export default function Home() {
                       }}
                     >
                       <Card
-                        data-testid={`card-ai-${option.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        data-testid={`card-batata-${option.title.toLowerCase().replace(/\s+/g, '-')}`}
                         onClick={() => handleCardClick(option.id, index)}
                         className="w-72 h-96 p-8 cursor-pointer transition-all duration-300 hover-elevate active-elevate-2 flex flex-col items-center justify-center text-center shadow-xl"
                       >
@@ -291,8 +291,8 @@ export default function Home() {
                         icon={block.icon}
                         index={index}
                         action={{
-                          label: "Explorar",
-                          onClick: () => console.log(`Explorando ${block.title}`),
+                          label: "Ver Receita",
+                          onClick: () => console.log(`Vendo receita: ${block.title}`),
                         }}
                       />
                     ))}
